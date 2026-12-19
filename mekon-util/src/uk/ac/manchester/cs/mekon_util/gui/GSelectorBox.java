@@ -17,6 +17,7 @@ public abstract class GSelectorBox<V> extends JComboBox<Object> {
 	static private final long serialVersionUID = -1;
 
 	private Map<String, V> valuesByLabel = new HashMap<String, V>();
+	private Map<V, String> labelsByValue = new HashMap<V, String>();
 
 	private class SelectionListener implements ItemListener {
 
@@ -29,7 +30,14 @@ public abstract class GSelectorBox<V> extends JComboBox<Object> {
 	public void addOption(String label, V value) {
 
 		addItem(label);
+
 		valuesByLabel.put(label, value);
+		labelsByValue.put(value, label);
+	}
+
+	public void selectOption(V value) {
+
+		setSelectedItem(labelsByValue.get(value));
 	}
 
 	public void activate() {
