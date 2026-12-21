@@ -420,6 +420,8 @@ public abstract class GNode extends GMutableTreeNode {
 		childList = null;
 		initialised = false;
 
+		getTreeModel().nodeStructureChanged(this);
+
 		initialiseSubTree();
 
 		getTreeModel().nodeStructureChanged(this);
